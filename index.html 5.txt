@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Инвестиционный профиль: анкета и подбор стратегии</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eff7 0%, #dbe3ed 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            padding: 2rem 1rem;
+            color: #1a2c3e;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0f2b3d;
+            padding: 1.8rem 2rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .progress-area {
+            padding: 0.8rem 2rem;
+            background: #f4f7fc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .question-counter {
+            background: #1e4a6e;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .form-questions {
+            padding: 2rem 2rem 1.5rem;
+        }
+
+        .question-item {
+            margin-bottom: 2.2rem;
+            border-bottom: 1px solid #eef2f8;
+            padding-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #0b2b3f;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 6px 8px;
+            border-radius: 14px;
+            transition: background 0.1s ease;
+        }
+
+        .option:hover {
+            background: #eef3fc;
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e6f5c;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 15px;
+        }
+
+        button {
+            background: #1e4a6e;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        button.secondary {
+            background: #b9cadc;
+            color: #1a2c3e;
+        }
+
+        button:hover {
+            background: #0f3b57;
+            transform: translateY(-1px);
+        }
+
+        button.secondary:hover {
+            background: #a2b7ca;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.8rem 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e6f5c;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            color: white;
+            font-weight: 500;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .allocation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: #f9fbfe;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .allocation-table th, .allocation-table td {
+            padding: 12px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2edf2;
+        }
+
+        .allocation-table th {
+            background: #e2edf7;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: #fff1e0;
+            border-left: 5px solid #e67e22;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .next-steps {
+            background: #eaf4e8;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: #dce5ec;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.75rem;
+            color: #5b6f82;
+        }
+
+        @media (max-width: 680px) {
+            .form-questions, .header {
+                padding: 1.5rem;
+            }
+            .options {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="quiz-card" id="quizApp">
+        <div class="header">
+            <h1>🧠 Инвестиционная стратегия</h1>
+            <p>20 вопросов · риск-профиль · подбор активов</p>
+        </div>
+
+        <div class="progress-area">
+            <span>📋 Анкета</span>
+            <span class="question-counter" id="progressLabel">Вопрос 1 из 20</span>
+        </div>
+
+        <div class="form-questions" id="questionsContainer">
+            <div style="text-align: center; padding: 2rem;">Загрузка...</div>
+        </div>
+
+        <div class="form-questions" style="padding-top: 0;">
+            <div class="nav-buttons">
+                <button id="prevBtn" class="secondary">← Назад</button>
+                <button id="nextBtn">Далее →</button>
+                <button id="submitBtn" style="display: none;">📊 Получить стратегию</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultArea" style="display: none;"></div>
+    <footer>Анкета основана на факторах: риск-профиль, горизонт, финансовая способность. Данные не сохраняются.</footer>
+</div>
+
+<script>
+    const QUESTIONS = [
+        { text: "Какова основная цель инвестирования?", options: ["A) Сохранение капитала от инфляции", "B) Формирование пассивного дохода", "C) Накопление на крупную покупку в срок", "D) Максимальный рост, финансовая независимость"], factor: "R_H", weight: 0.8 },
+        { text: "Через какой минимальный срок вам могут понадобиться средства?", options: ["A) Менее 1 года", "B) От 1 до 3 лет", "C) От 3 до 5 лет", "D) Более 5 лет / не планирую тратить"], factor: "H", weight: 1.2 },
+        { text: "Если копите на конкретную цель — насколько жесткий срок?", options: ["A) Жесткий, перенос невозможен", "B) Плавающий, могу сдвинуть на 1-2 года", "C) Четкого срока нет, коплю впрок", "D) Срок не ограничен, капитал наследственный"], factor: "H", weight: 1.0 },
+        { text: "Какую максимальную просадку портфеля вы готовы пережить?", options: ["A) 0–5%", "B) 5–15%", "C) 15–30%", "D) Более 30%"], factor: "R", weight: 1.5 },
+        { text: "Как относитесь к гарантиям доходности?", options: ["A) Только гарантии (вклады, гос.облигации)", "B) Предпочитаю предсказуемость, но допускаю рынок", "C) Гарантии не важны, доверяю рынку", "D) Гарантии сковывают, ищу высокий потенциал"], factor: "R", weight: 1.0 },
+        { text: "Какая среднегодовая доходность вас устроит?", options: ["A) 0–5%", "B) 5–10%", "C) 10–20%", "D) выше 20%"], factor: "R", weight: 1.0 },
+        { text: "Как часто планируете взаимодействовать с инвестициями?", options: ["A) Нужен регулярный доход (ежемесячно)", "B) Реинвестировать долгие годы", "C) Важна ликвидность — забрать в любой момент", "D) Активное управление, частые сделки"], factor: "H_C", weight: 0.7 },
+        { text: "Реакция: через месяц портфель упал на 15%", options: ["A) Срочно продам всё", "B) Стресс, но, возможно, ничего не сделаю", "C) Проанализирую, куплю ещё", "D) Увеличу инвестиции, рад падению"], factor: "R", weight: 1.5 },
+        { text: "Знакомый заработал 50% на криптовалюте за неделю. Ваши действия?", options: ["A) Не придам значения", "B) Легкая зависть, но останусь при своём", "C) Выделю небольшую сумму до 10% портфеля", "D) Переведу большую часть, боясь упустить"], factor: "R", weight: 0.8 },
+        { text: "Выберите жизненное кредо:", options: ["A) Лучше синица в руках", "B) Риск — благородное дело", "C) Системность и план", "D) Доверяю интуиции"], factor: "R", weight: 0.6 },
+        { text: "Что вас больше беспокоит при инвестировании?", options: ["A) Потеря части капитала", "B) Упущенная выгода", "C) Непредсказуемость результата", "D) Волатильность не пугает, главное итог"], factor: "R", weight: 0.8 },
+        { text: "Отношение к кредитному плечу для инвестиций:", options: ["A) Категорически против", "B) Только ипотека, не для спекуляций", "C) Умеренное плечо до 30% капитала", "D) Регулярно использую плечо"], factor: "R", weight: 0.7 },
+        { text: "Поведение на устойчивом бычьем рынке:", options: ["A) Фиксирую прибыль, опасаюсь обвала", "B) Держусь стратегии", "C) Увеличиваю объём, чтобы не упустить", "D) Вхожу в агрессивные активы с плечом"], factor: "R", weight: 0.7 },
+        { text: "Насколько важно социальное одобрение решений?", options: ["A) Инвестирую только в одобряемое окружением", "B) Сверяюсь с авторитетами", "C) Решения принимаю сам", "D) Часто действую против толпы"], factor: "R", weight: 0.5 },
+        { text: "Реакция на новости об экономическом кризисе:", options: ["A) Выведу в наличные/вклад", "B) Ничего не изменю", "C) Буду искать возможности для покупки дешёвых активов", "D) Агрессивно наращу позиции"], factor: "R", weight: 0.9 },
+        { text: "Ваш опыт инвестирования:", options: ["A) Нет опыта", "B) Менее 1 года", "C) 1–3 года", "D) Более 3 лет (кризисы проходил)"], factor: "C", weight: 1.0 },
+        { text: "Доля свободного капитала, планируемая к инвестициям (после подушки)?", options: ["A) Менее 20%", "B) 20–50%", "C) 50–80%", "D) Более 80%"], factor: "C", weight: 1.0 },
+        { text: "Наличие финансовой подушки безопасности (не связанной с инвестициями):", options: ["A) Есть 6–12 месяцев расходов", "B) Частично, 1–3 месяца", "C) Нет, инвестиции — основной резерв", "D) Подушка избыточная (>12 мес)"], factor: "C", weight: 1.2 },
+        { text: "Ваш возраст и стадия жизни:", options: ["A) До 30 лет, активный доход", "B) 30–45 лет, семья, стабильный доход", "C) 45–60 лет, подготовка к пенсии", "D) 60+, инвестиции как доход"], factor: "C", weight: 1.0 },
+        { text: "Какую долю капитала вы готовы потерять полностью без ущерба качеству жизни?", options: ["A) 0%", "B) 1–5%", "C) 5–20%", "D) Более 20%"], factor: "R_C", weight: 1.0 }
+    ];
+
+    function answerToScore(answerIdx) {
+        if (answerIdx === 0) return 10;
+        if (answerIdx === 1) return 35;
+        if (answerIdx === 2) return 65;
+        return 90;
+    }
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    function computeFactors() {
+        let sumR = 0, sumH = 0, sumC = 0;
+        let weightR = 0, weightH = 0, weightC = 0;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const q = QUESTIONS[i];
+            const ansIdx = userAnswers[i];
+            if (ansIdx === null) continue;
+            const score = answerToScore(ansIdx);
+            let weight = q.weight;
+            let factor = q.factor;
+
+            if (factor.includes('R')) {
+                sumR += score * weight;
+                weightR += weight;
+            }
+            if (factor.includes('H')) {
+                sumH += score * weight;
+                weightH += weight;
+            }
+            if (factor.includes('C')) {
+                sumC += score * weight;
+                weightC += weight;
+            }
+        }
+        const R_raw = weightR > 0 ? sumR / weightR : 50;
+        const H_raw = weightH > 0 ? sumH / weightH : 50;
+        const C_raw = weightC > 0 ? sumC / weightC : 50;
+
+        let R_adj = R_raw;
+        if (H_raw < 20) {
+            R_adj = R_raw * (H_raw / 100) * 0.5;
+        }
+
+        let ARS = 0.5 * R_adj + 0.3 * H_raw + 0.2 * C_raw;
+        ARS = Math.min(100, Math.max(0, ARS));
+        return { R_raw, H_raw, C_raw, R_adj, ARS, horizonScore: H_raw, capacityScore: C_raw };
+    }
+
+    function getProfileType(ars) {
+        if (ars <= 25) return "Консервативный";
+        if (ars <= 50) return "Умеренно-консервативный";
+        if (ars <= 70) return "Умеренно-агрессивный";
+        return "Агрессивный";
+    }
+
+    function getAllocation(profileType, horizonScore, hasSafetyCushion, experienceLevel) {
+        let alloc = {};
+        if (profileType === "Консервативный") {
+            alloc = { "Денежный рынок / Ликвидность": 40, "Государственные облигации": 35, "Корпоративные облигации (inv grade)": 15, "Акции развитых рынков": 5, "Золото / REITs": 5 };
+        } else if (profileType === "Умеренно-консервативный") {
+            alloc = { "Денежный рынок": 20, "Гос. облигации": 25, "Корп. облигации": 20, "Высокодоходные облигации": 5, "Акции развитых рынков": 15, "Акции развивающихся рынков": 5, "Альтернативы (золото/REITs)": 10 };
+        } else if (profileType === "Умеренно-агрессивный") {
+            alloc = { "Корп. облигации (IG)": 15, "Высокодоходные облигации": 10, "Акции развитых рынков": 25, "Акции развивающихся рынков": 10, "Альтернативы": 10, "Структурные продукты": 10, "Венчур/спекулятивные": 5, "Денежный рынок": 5 };
+        } else {
+            alloc = { "Высокодоходные облигации": 10, "Акции развитых рынков": 30, "Акции развивающихся рынков": 15, "Альтернативы (REITs/золото)": 10, "Венчур/крипто": 15, "Структурные ноты": 15, "Корп. облигации": 5 };
+        }
+
+        const cushionAnswer = userAnswers[17];
+        const noCushion = (cushionAnswer === 2);
+        if (noCushion && (profileType === "Умеренно-агрессивный" || profileType === "Агрессивный")) {
+            let highRiskSum = 0;
+            for (let [k, v] of Object.entries(alloc)) {
+                if (k.includes("Акции") || k.includes("Венчур") || k.includes("Структурные") || k === "Высокодоходные облигации") highRiskSum += v;
+            }
+            if (highRiskSum > 30) {
+                const scale = 30 / highRiskSum;
+                for (let [k, v] of Object.entries(alloc)) {
+                    if (k.includes("Акции") || k.includes("Венчур") || k.includes("Структурные") || k === "Высокодоходные облигации") {
+                        alloc[k] = Math.floor(v * scale);
+                    }
+                }
+                alloc["Государственные облигации"] = (alloc["Государственные облигации"] || 0) + 15;
+                alloc["Денежный рынок"] = (alloc["Денежный рынок"] || 0) + 5;
+            }
+        }
+
+        if (horizonScore < 33) {
+            delete alloc["Венчур/крипто"];
+            delete alloc["Акции развивающихся рынков"];
+            if (alloc["Высокодоходные облигации"]) alloc["Высокодоходные облигации"] = Math.max(0, alloc["Высокодоходные облигации"] - 5);
+            alloc["Государственные облигации"] = (alloc["Государственные облигации"] || 0) + 10;
+            alloc["Денежный рынок"] = (alloc["Денежный рынок"] || 0) + 5;
+        }
+
+        let total = 0;
+        for (let v of Object.values(alloc)) total += v;
+        if (Math.abs(total - 100) > 0.5) {
+            let factor = 100 / total;
+            for (let k in alloc) alloc[k] = Math.round(alloc[k] * factor);
+        }
+        let sumFinal = 0;
+        for (let v of Object.values(alloc)) sumFinal += v;
+        if (sumFinal !== 100) {
+            alloc["Денежный рынок"] = (alloc["Денежный рынок"] || 0) + (100 - sumFinal);
+        }
+        return alloc;
+    }
+
+    function generateRecommendation() {
+        const factors = computeFactors();
+        const { ARS, H_raw, C_raw, R_adj } = factors;
+        const profile = getProfileType(ARS);
+        const expAns = userAnswers[15];
+        const cushionAns = userAnswers[17];
+        const hasCushion = (cushionAns === 0 || cushionAns === 3);
+        const alloc = getAllocation(profile, H_raw, hasCushion, expAns);
+
+        let warnings = [];
+        if (userAnswers[17] === 2) warnings.push("⚠️ Отсутствует финансовая подушка безопасности. Рекомендуем сформировать резерв на 6–12 месяцев до активного инвестирования.");
+        if (H_raw < 25) warnings.push("⏳ Короткий инвестиционный горизонт (менее 2-3 лет). Стратегия скорректирована в сторону консервативных инструментов.");
+        if (expAns === 0 && (profile === "Агрессивный" || profile === "Умеренно-агрессивный")) {
+            warnings.push("📘 У вас нет опыта инвестирования. Начните с образовательных материалов и рассмотрите упрощённый портфель с преобладанием облигаций.");
+        }
+        if (ARS > 80 && (userAnswers[18] === 3)) warnings.push("👵 Учитывая возрастную категорию, высокая доля рисковых активов требует осторожности. Проконсультируйтесь с советником.");
+
+        let nextSteps = [
+            "✅ Открыть брокерский счёт или ИИС (индивидуальный инвестиционный счёт).",
+            "📊 Сформировать ядро портфеля согласно рекомендованному распределению.",
+            "🔄 Регулярно (раз в полгода) проводить ребалансировку."
+        ];
+        if (profile.includes("Консервативный")) nextSteps.push("💡 Рассмотрите программу долгосрочных сбережений и вклады.");
+        if (profile.includes("Агрессивный")) nextSteps.push("🚀 Диверсифицируйте акции по странам и секторам, избегайте излишней концентрации.");
+
+        return { profile, ARS: Math.round(ARS), alloc, warnings, nextSteps, horizonRaw: Math.round(H_raw), riskTolerance: Math.round(R_adj) };
+    }
+
+    function renderCurrentQuestion() {
+        const q = QUESTIONS[currentIndex];
+        const selectedVal = userAnswers[currentIndex] !== null ? userAnswers[currentIndex] : -1;
+
+        let html = `<div class="question-item">
+                        <div class="question-text">${currentIndex+1}. ${q.text}</div>
+                        <div class="options">`;
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (selectedVal === idx) ? 'checked' : '';
+            html += `<label class="option">
+                        <input type="radio" name="q${currentIndex}" value="${idx}" ${checkedAttr} data-idx="${idx}">
+                        <span>${opt}</span>
+                     </label>`;
+        });
+        html += `</div></div>`;
+        document.getElementById('questionsContainer').innerHTML = html;
+
+        const radios = document.querySelectorAll(`input[name="q${currentIndex}"]`);
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                userAnswers[currentIndex] = parseInt(e.target.value);
+                updateNavButtons();
+            });
+        });
+        updateNavButtons();
+        document.getElementById('progressLabel').innerText = `Вопрос ${currentIndex+1} из 20`;
+    }
+
+    function updateNavButtons() {
+        document.getElementById('prevBtn').disabled = (currentIndex === 0);
+        if (currentIndex === 19) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'inline-flex';
+        } else {
+            document.getElementById('nextBtn').style.display = 'inline-flex';
+            document.getElementById('submitBtn').style.display = 'none';
+        }
+        if (userAnswers[currentIndex] === null && currentIndex !== 19) {
+            document.getElementById('nextBtn').disabled = true;
+        } else {
+            document.getElementById('nextBtn').disabled = false;
+        }
+        const allAnswered = userAnswers.every(a => a !== null);
+        if (document.getElementById('submitBtn').style.display !== 'none') {
+            document.getElementById('submitBtn').disabled = !allAnswered;
+        }
+    }
+
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+
+    function goNext() {
+        if (currentIndex < 19 && userAnswers[currentIndex] !== null) {
+            currentIndex++;
+            renderCurrentQuestion();
+        }
+    }
+
+    function displayResults() {
+        const rec = generateRecommendation();
+        const { profile, ARS, alloc, warnings, nextSteps, horizonRaw, riskTolerance } = rec;
+
+        let allocHtml = `<table class="allocation-table"><thead><tr><th>Класс актива</th><th>Доля портфеля</th></tr></thead><tbody>`;
+        for (const [asset, perc] of Object.entries(alloc)) {
+            allocHtml += `<tr><td>${asset}</td><td><strong>${perc}%</strong></td></tr>`;
+        }
+        allocHtml += `</tbody></table>`;
+
+        let warningsHtml = warnings.length ? `<div class="warning-box">${warnings.map(w => `🔔 ${w}`).join('<br>')}</div>` : '';
+        let stepsHtml = `<div class="next-steps"><strong>📌 Рекомендуемые шаги:</strong><ul>${nextSteps.map(s => `<li>${s}</li>`).join('')}</ul></div>`;
+
+        const fullResultHtml = `
+            <div class="result-card">
+                <span class="badge">Ваш профиль: ${profile}</span>
+                <h2>📈 Интегральный риск-скор: ${ARS} / 100</h2>
+                <div style="background:#eef2f5; border-radius: 20px; padding: 8px 16px; margin: 15px 0;">
+                    🧠 Толерантность к риску: ${riskTolerance} | ⏳ Горизонт: ${horizonRaw} | 💪 Объективная способность: средняя (на основе анкеты)
+                </div>
+                <h3>🏦 Рекомендуемая структура портфеля</h3>
+                ${allocHtml}
+                ${warningsHtml}
+                ${stepsHtml}
+                <hr>
+                <p style="font-size: 0.8rem; color: #4a627a;">*Данные рекомендации основаны на ваших ответах. Стратегия требует периодического пересмотра.</p>
+                <button id="restartBtn" style="background: #1e6f5c; margin-top: 12px;">⟳ Пройти анкету заново</button>
+            </div>
+        `;
+        document.getElementById('resultArea').innerHTML = fullResultHtml;
+        document.getElementById('resultArea').style.display = 'block';
+        document.getElementById('quizApp').style.display = 'none';
+        document.getElementById('restartBtn')?.addEventListener('click', () => {
+            window.location.reload();
+        });
+    }
+
+    function initQuiz() {
+        renderCurrentQuestion();
+        document.getElementById('prevBtn').addEventListener('click', goPrev);
+        document.getElementById('nextBtn').addEventListener('click', goNext);
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const allFilled = userAnswers.every(a => a !== null);
+            if (!allFilled) {
+                alert("Пожалуйста, ответьте на все 20 вопросов для точного подбора стратегии.");
+                return;
+            }
+            displayResults();
+        });
+    }
+
+    initQuiz();
+</script>
+</body>
+</html>
